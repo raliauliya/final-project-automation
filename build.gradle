@@ -1,0 +1,30 @@
+plugins {
+    id 'java'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    testImplementation 'io.cucumber:cucumber-java:7.18.0'
+    testImplementation 'io.cucumber:cucumber-junit:7.18.0'
+    testImplementation 'org.seleniumhq.selenium:selenium-java:4.25.0'
+    testImplementation 'io.rest-assured:rest-assured:5.5.0'
+    testImplementation 'org.json:json:20240303'
+    testImplementation 'junit:junit:4.13.2'
+}
+
+// Task 1: Menjalankan test dengan tag @api
+task apiTest(type: Test) {
+    useJUnit()
+    systemProperty "cucumber.filter.tags", "@api"
+    systemProperty "cucumber.plugin", "pretty, html:build/reports/cucumber/api-report.html, json:build/reports/cucumber/api-report.json"
+}
+
+// Task 2: Menjalankan test dengan tag @web
+task webTest(type: Test) {
+    useJUnit()
+    systemProperty "cucumber.filter.tags", "@web"
+    systemProperty "cucumber.plugin", "pretty, html:build/reports/cucumber/web-report.html, json:build/reports/cucumber/web-report.json"
+}
