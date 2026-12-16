@@ -1,0 +1,39 @@
+name: Automation Test Workflow
+
+on:
+  workflow_dispatch: # Manual trigger dari tab Actions
+  pull_request:      # Otomatis jalan setiap ada Pull Request
+    branches: [ main, master ]
+
+jobs:
+  run-automation-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Chrome for Headless UI Testing
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Grant execute permission for gradlew
+        run: chmod +x gradlew
+
+      - name: Run API Automation Tests
+        run: ./gradlew apiTest
+
+      - name: Run Web UI Automation Tests
+        run: ./gradlew webTest
+
+      - name: Upload Cucumber HTML & JSON Reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cucumber-test-reports
+          path: build/reports/cucumber/
