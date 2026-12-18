@@ -51,7 +51,11 @@ public class HomePage extends BasePage {
     }
 
     public List<String> getDisplayedProductNames() {
-        List<WebElement> elements = wait.until(ExpectedConditions.visibilityOfAllElementsLocatedBy(productTitles));
+        List<WebElement> elements = wait.until(
+                ExpectedConditions.refreshed(
+                        ExpectedConditions.visibilityOfAllElementsLocatedBy(productTitles)
+                )
+        );
         return elements.stream().map(WebElement::getText).toList();
     }
 

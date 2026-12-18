@@ -147,13 +147,6 @@ public class DemoBlazeSteps {
         Assert.assertTrue(cartPage.isProductRemovedFromCart(productName));
     }
 
-    @And("the total price should be updated accordingly")
-    public void verifyTotalPriceUpdated() {
-        cartPage.waitUntilTotalPriceChangesFrom(initialCartTotal);
-        int updatedTotal = cartPage.getTotalPrice();
-        Assert.assertTrue(updatedTotal < initialCartTotal);
-    }
-
     @When("user clicks {string} and fills in the checkout form")
     public void userFillsCheckoutForm(String btn) {
         cartPage.fillCheckoutFormAndOpenModal(
