@@ -18,6 +18,9 @@ dependencies {
 // Task 1: Menjalankan test dengan tag @api
 task apiTest(type: Test) {
     useJUnit()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/ApiTestRunner.class'
     systemProperty "cucumber.filter.tags", "@api"
     systemProperty "cucumber.plugin", "pretty, html:build/reports/cucumber/api-report.html, json:build/reports/cucumber/api-report.json"
 }
@@ -25,6 +28,10 @@ task apiTest(type: Test) {
 // Task 2: Menjalankan test dengan tag @web
 task webTest(type: Test) {
     useJUnit()
+    testClassesDirs = sourceSets.test.output.classesDirs
+    classpath = sourceSets.test.runtimeClasspath
+    include '**/WebTestRunner.class'
     systemProperty "cucumber.filter.tags", "@web"
     systemProperty "cucumber.plugin", "pretty, html:build/reports/cucumber/web-report.html, json:build/reports/cucumber/web-report.json"
 }
+
